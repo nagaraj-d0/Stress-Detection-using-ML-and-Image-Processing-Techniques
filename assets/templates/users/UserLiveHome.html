@@ -1,0 +1,108 @@
+{% extends 'users/userbase.html' %}
+{% load static %}
+
+{% block contents %}
+
+<style>
+    .live-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(to right, #eef2f3, #ffffff);
+        padding: 40px 0;
+    }
+
+    .live-card {
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 20px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+        padding: 40px;
+        text-align: center;
+        max-width: 1000px;
+        width: 100%;
+    }
+
+    .live-title {
+        font-size: 36px;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .live-subtitle {
+        font-size: 18px;
+        color: #555;
+        margin-bottom: 30px;
+    }
+
+    .camera-box {
+        background: #000;
+        border-radius: 18px;
+        padding: 12px;
+        display: inline-block;
+        border: 4px solid #00ff99;
+        box-shadow: 0 0 25px rgba(0, 255, 153, 0.4);
+    }
+
+    .camera-box img {
+        width: 720px;
+        max-width: 100%;
+        border-radius: 14px;
+    }
+
+    .info-text {
+        margin-top: 20px;
+        font-size: 16px;
+        color: #333;
+    }
+
+    .info-text strong {
+        color: #e74c3c;
+    }
+
+    .keras-link {
+        margin-top: 15px;
+        font-size: 16px;
+    }
+
+    .keras-link a {
+        color: #007bff;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .keras-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="live-container">
+    <div class="live-card">
+
+        <div class="live-title">
+            🎥 Live Stress Detection
+        </div>
+
+        <div class="live-subtitle">
+            Real-time Facial Emotion & Stress Analysis using AI
+        </div>
+
+        <!-- LIVE CAMERA STREAM -->
+        <div class="camera-box">
+            <img src="{% url 'UserLiveCameDetect' %}" alt="Live Camera Stream">
+        </div>
+
+        <div class="info-text">
+            <strong>Note:</strong> Please allow camera permission if the video is not visible.
+        </div>
+
+        <div class="keras-link">
+            Prefer image-based detection?  
+            <a href="{% url 'UserKerasModel' %}">Run Keras Model</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

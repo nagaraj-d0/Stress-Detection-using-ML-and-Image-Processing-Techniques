@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin – Emotion Detection Result</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #f4f6f9;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .card {
+            max-width: 700px;
+            margin: 80px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 35px;
+            color: #2c3e50;
+        }
+
+        .info {
+            font-size: 18px;
+            color: #34495e;
+            margin-bottom: 18px;
+        }
+
+        .emotion-box {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 14px 28px;
+            font-size: 26px;
+            font-weight: bold;
+            border-radius: 30px;
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 28px;
+            background: #2980b9;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .back-btn:hover {
+            background: #1f618d;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Admin – Emotion Detection Result</h1>
+
+    <div class="info">
+        <strong>Filename:</strong> {{ image.filename }}
+    </div>
+
+    <div class="info">
+        <strong>Detected Emotion</strong>
+    </div>
+
+    <div class="emotion-box">
+        {{ image.emotions }}
+    </div>
+
+    <br>
+
+    <a href="javascript:history.back()" class="back-btn">← Back</a>
+
+</div>
+
+</body>
+</html>

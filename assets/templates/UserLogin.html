@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contents %}
+
+<div class="home">
+    <div class="home_slider_container">
+
+        <div class="owl-carousel owl-theme home_slider">
+
+            <div class="owl-item">
+                <div class="home_slider_background" style="background-image:url({% static 'images/home_slider_1.jpg' %})"></div>
+                <div class="home_slider_content">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col text-center">
+                                <div class="home_slider_title">User Login Form</div>
+
+                                <div class="home_slider_form_container">
+                                    <center>
+
+<form action="/UserLoginCheck/" method="POST" class="text-primary" style="width:100%">
+    {% csrf_token %}
+
+    <div class="form-group row">
+        <div class="col-md-12">
+            <input type="text" class="form-control" name="loginname" required placeholder="Enter Login Id">
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-12">
+            <input type="password" class="form-control" name="pswd" required placeholder="Enter Password">
+        </div>
+    </div>
+
+    <button class="btn btn-block btn-primary text-white py-3 px-5" type="submit">
+        Login
+    </button>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p style="color:green">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+</form>
+
+                                    </center>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

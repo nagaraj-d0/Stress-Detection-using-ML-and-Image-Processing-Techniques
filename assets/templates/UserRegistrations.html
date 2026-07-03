@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contents %}
+
+<div class="home" style="min-height:100vh; overflow-y:auto; background:#f8f9fa;">
+    <div class="home_slider_container" style="padding:60px 0;">
+
+        <!-- Full-page scrollable background -->
+        <div class="home_slider_background"
+             style="background-image:url({% static 'images/home_slider_1.jpg' %});
+                    background-size:cover;
+                    background-position:center;
+                    background-attachment:fixed;
+                    width:100%;
+                    display:flex;
+                    justify-content:center;
+                    align-items:flex-start;
+                    padding:50px 0;">
+
+            <!-- Centered form container -->
+            <div class="container"
+                 style="max-width:450px;
+                        width:100%;
+                        background:rgba(255,255,255,0.95);
+                        border-radius:10px;
+                        box-shadow:0px 5px 25px rgba(0,0,0,0.2);
+                        padding:30px;
+                        margin:50px auto;">
+
+                <div class="home_slider_title text-center"
+                     style="font-size:26px;
+                            font-weight:bold;
+                            color:#222;
+                            margin-bottom:20px;">
+                    📝 User Registration Form
+                </div>
+
+                <form id="registrationForm"
+                      action="{% url 'UserRegisterActions' %}"
+                      method="POST"
+                      style="font-family:'Segoe UI',sans-serif;">
+
+                    {% csrf_token %}
+
+                    <table class="table" style="width:100%; color:#333; font-size:15px;">
+
+                        <tr>
+                            <td><b>User Name</b></td>
+                            <td>{{ form.name }}</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Login ID</b></td>
+                            <td>{{ form.loginid }}</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Password</b></td>
+                            <td>
+                                {{ form.password }}
+                                <div id="passwordError" style="font-size:13px;"></div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Mobile</b></td>
+                            <td>
+                                {{ form.mobile }}
+                                <div id="mobileError" style="font-size:13px;"></div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Email</b></td>
+                            <td>
+                                {{ form.email }}
+                                <div id="emailError" style="font-size:13px;"></div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Locality</b></td>
+                            <td>{{ form.locality }}</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Address</b></td>
+                            <td>{{ form.address }}</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>City</b></td>
+                            <td>{{ form.city }}</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>State</b></td>
+                            <td>{{ form.state }}</td>
+                        </tr>
+
+                        <tr>
+                            <td><b>Status</b></td>
+                            <td>{{ form.status }}</td>
+                        </tr>
+
+                        <tr>
+                            <td></td>
+                            <td>
+                                <button type="submit"
+                                        class="btn btn-primary"
+                                        style="width:100%;
+                                               padding:10px;
+                                               font-size:16px;
+                                               font-weight:bold;">
+                                    ✅ Register
+                                </button>
+                            </td>
+                        </tr>
+                    </table>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div style="color:green; font-weight:bold;">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Live Validation Script -->
+<script>
+const emailField = document.getElementById("id_email");
+const mobileField = document.getElementById("id_mobile");
+const passwordField = document.getElementById("id_password");
+
+const emailError = document.getElementById("emailError");
+const mobileError = document.getElementById("mobileError");
+const passwordError = document.getElementById("passwordError");
+
+const emailPattern = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+const mobilePattern = /^[6-9]\d{9}$/;
+const passwordPattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+function setBorder(field, valid) {
+    field.style.border = valid ? "2px solid green" : "2px solid red";
+}
+
+emailField.addEventListener("input", () => {
+    if (!emailField.value) {
+        emailError.textContent = "";
+        emailField.style.border = "";
+    } else if (!emailPattern.test(emailField.value)) {
+        emailError.textContent = "❌ Invalid Gmail address";
+        setBorder(emailField, false);
+    } else {
+        emailError.textContent = "✅ Valid email";
+        setBorder(emailField, true);
+    }
+});
+
+mobileField.addEventListener("input", () => {
+    if (!mobileField.value) {
+        mobileError.textContent = "";
+        mobileField.style.border = "";
+    } else if (!mobilePattern.test(mobileField.value)) {
+        mobileError.textContent = "❌ Invalid mobile number";
+        setBorder(mobileField, false);
+    } else {
+        mobileError.textContent = "✅ Valid mobile";
+        setBorder(mobileField, true);
+    }
+});
+
+passwordField.addEventListener("input", () => {
+    if (!passwordField.value) {
+        passwordError.textContent = "";
+        passwordField.style.border = "";
+    } else if (!passwordPattern.test(passwordField.value)) {
+        passwordError.textContent = "❌ Weak password";
+        setBorder(passwordField, false);
+    } else {
+        passwordError.textContent = "✅ Strong password";
+        setBorder(passwordField, true);
+    }
+});
+</script>
+
+{% endblock %}
